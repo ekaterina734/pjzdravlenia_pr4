@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Практическая №4 — Создание открыток</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Создай свою открытку</h1>
+        <div class="editor">
+            <form id="form">
+                <label for="message">Текст открытки</label>
+                <textarea id="message" placeholder="Напиши пожелание…" maxlength="500" required></textarea>
+
+                <label for="from">От кого</label>
+                <input id="from" placeholder="Твоё имя" maxlength="50" required>
+
+                <label for="to">Кому</label>
+                <input id="to" placeholder="Имя получателя" maxlength="50" required>
+
+                <div class="buttons">
+                    <button id="send" type="submit" disabled>Отправить</button>
+                    <select id="theme" aria-label="Тема открытки">
+                        <option value="pink">Розовая</option>
+                        <option value="light">Светлая</option>
+                        <option value="dark">Ночная</option>
+                        <option value="green">Весенняя</option>
+                        <option value="blue">Зимняя</option>
+                    </select>
+                </div>
+            </form>
+            <div id="preview" aria-label="Предпросмотр открытки"></div>
+        </div>
+
+        <div class="heading">
+            <h2>История открыток</h2>
+            <button id="clear" hidden>Очистить историю</button>
+        </div>
+        <p id="notice" role="status"></p>
+        <p id="empty">Здесь появятся твои открытки.</p>
+        <div id="cards"></div>
+    </main>
+
+    <!-- Один шаблон для предпросмотра и истории -->
+    <template id="template">
+        <article class="card">
+            <div class="top">
+                <span class="recipient"></span>
+            </div>
+            <p class="wish"></p>
+            <div class="author"></div>
+        </article>
+    </template>
+</body>
+</html>
